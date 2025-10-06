@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Matières</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Liste des matières</h1>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Enseignant</th>
+        <th>Niveaux</th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for m in matieres %}
+      <tr>
+        <td>{{ m.id }}</td>
+        <td>{{ m.nom }}</td>
+        <td>{{ m.enseignant }}</td>
+        <td>
+          {% for n in m.niveau.all %}
+            {{ n.nom }}{% if not forloop.last %}, {% endif %}
+          {% empty %}
+            —
+          {% endfor %}
+        </td>
+        <td><a href="{% url 'notes:matiere' m.id %}">Voir</a></td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="5">Aucune matière.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p><a href="{% url 'notes:eleves' %}"> Retour à la liste des élèves</a></p>
+</body>
+</html>

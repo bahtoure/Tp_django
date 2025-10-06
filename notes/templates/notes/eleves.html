@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Élèves</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body>
+  <h1>Liste des élèves</h1>
+  <table border="1">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom</th>
+        <th>Prénom</th>
+        <th>Sexe</th>
+        <th>Date de naissance</th>
+        <th>Matricule</th>
+        <th>Niveau</th>
+        <th>Détails</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for e in eleves %}
+      <tr>
+        <td>{{ e.id }}</td>
+        <td>{{ e.nom }}</td>
+        <td>{{ e.prenom }}</td>
+        <td>{{ e.sexe }}</td>
+        <td>{{ e.date_naissance }}</td>
+        <td>{{ e.matricule }}</td>
+        <td>
+          <a href="{% url 'notes:niveau' e.niveau.id %}">{{ e.niveau }}</a>
+        </td>
+        <td>
+          <a href="{% url 'notes:eleve' e.id %}">Voir</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="8">Aucun élève.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+
+  <p><a href="{% url 'notes:matieres' %}">Voir toutes les matières</a></p>
+</body>
+</html>

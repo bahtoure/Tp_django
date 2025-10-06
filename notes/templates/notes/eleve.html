@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>Détails élève</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+</head>
+<body>
+  <h1>Détails de l'élève #{{ eleve.id }}</h1>
+  <table>
+    <tbody>
+      <tr><th>Nom</th><td>{{ eleve.nom }}</td></tr>
+      <tr><th>Prénom</th><td>{{ eleve.prenom }}</td></tr>
+      <tr><th>Sexe</th><td>{{ eleve.sexe }}</td></tr>
+      <tr><th>Date de naissance</th><td>{{ eleve.date_naissance }}</td></tr>
+      <tr><th>Matricule</th><td>{{ eleve.matricule }}</td></tr>
+      <tr><th>Niveau</th><td>{{ eleve.niveau }}</td></tr>
+    </tbody>
+  </table>
+
+  <p><a href="{% url 'notes/eleves' %}">Retour à la liste</a></p>
+</body>
+</html>

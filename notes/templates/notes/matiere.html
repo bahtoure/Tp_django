@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Détails de la Matière</title>
+</head>
+<body>
+    <h1>Détails de la Matière</h1>
+    <h2>{{ matiere.nom }}</h2>
+    <p>ID : {{ matiere.id }}</p>
+    <p>Nom : {{ matiere.nom }}</p>
+    <p>Enseignant : {{ matiere.enseignant.nom }}</p> 
+    <p>Niveau : {{ matiere.niveau.nom }}</p>  
+
+    <p><a href="{% url 'notes/matieres' %}">Retour à la liste</a></p>
+
+</body>
+</html>
