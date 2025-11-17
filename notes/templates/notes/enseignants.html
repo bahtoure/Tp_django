@@ -1,0 +1,27 @@
+<h1>Liste des enseignants</h1>
+
+<!-- Bouton Ajouter -->
+<p><a href="{% url 'notes:add_enseignant' %}">Ajouter un enseignant</a></p>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Prénom</th>
+    <th>Spécialité</th>
+    <th>Actions</th>
+  </tr>
+  {% for enseignant in enseignants %}
+  <tr>
+    <td>{{ enseignant.id }}</td>
+    <td>{{ enseignant.nom }}</td>
+    <td>{{ enseignant.prenom }}</td>
+    <td>{{ enseignant.specialite }}</td>
+    <td>
+      <a href="{% url 'notes:update_enseignant' enseignant.id %}">Modifier</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">Aucun enseignant trouvé.</td></tr>
+  {% endfor %}
+</table>

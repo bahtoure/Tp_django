@@ -1,1 +1,18 @@
-<h1>Bonjour tout le monde !</h1>.
+<h1>Bienvenue sur le site de gestion des notes</h1>
+
+<h2>Statistiques :</h2>
+
+<ul>
+    <li>Nombre d'élèves : {{ nb_eleves }}</li>
+    <li>Nombre d'enseignants : {{ nb_enseignants }}</li>
+    <li>Nombre de matières : {{ nb_matieres }}</li>
+    <li>Nombre de niveaux : {{ nb_niveaux }}</li>
+</ul>
+
+<h2>Navigation :</h2>
+<ul>
+    <li><a href="{% url 'notes:eleves' %}">Liste des élèves</a></li>
+    <li><a href="{% url 'notes:enseignants' %}">Liste des enseignants</a></li>
+    <li><a href="{% url 'notes:matieres' %}">Liste des matières</a></li>
+    <li><a href="{% url 'notes:niveau' 1 %}">Voir un niveau (exemple)</a></li>
+</ul>

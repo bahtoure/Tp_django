@@ -9,9 +9,16 @@
     <p>ID : {{ matiere.id }}</p>
     <p>Nom : {{ matiere.nom }}</p>
     <p>Enseignant : {{ matiere.enseignant.nom }}</p> 
-    <p>Niveau : {{ matiere.niveau.nom }}</p>  
 
-    <p><a href="{% url 'notes/matieres' %}">Retour à la liste</a></p>
-
+    <p>Niveaux :
+    
+      {% for n in matiere.niveau.all %}
+        <li>{{ n.nom }}</li>
+      {% empty %}
+        <li>Aucun niveau associé</li>
+      {% endfor %}
+    
+    </p>
+    <p><a href="{% url 'notes:matieres' %}">Retour à la liste</a></p>
 </body>
 </html>

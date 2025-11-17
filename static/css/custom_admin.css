@@ -1,0 +1,34 @@
+/* Changer le fond de la page admin pour Eleve */
+.change-form {
+    background-color: #f9f9f9;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+/* Styliser les champs en lecture seule */
+.readonly {
+    background-color: #e9ecef !important;
+    font-style: italic;
+}
+
+/* Titres des fieldsets */
+fieldset.module h2 {
+    color: #2c3e50;
+    font-size: 1.2em;
+    border-bottom: 1px solid #ddd;
+    padding-bottom: 5px;
+}
+
+/* Boutons en haut et bas */
+.submit-row {
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+#header {
+    background-color: #dd570a;
+}
+#site-name a {
+    color: white;
+    text-decoration: none;
+}

@@ -1,0 +1,15 @@
+{% extends "admin/base.html" %}
+
+{% block title %}IFNTI — Administration{% endblock %}
+
+{% block branding %}
+  <h1 id="site-name">
+    <a href="{% url 'admin:index' %}">IFNTI — Gestion des notes</a>
+  </h1>
+{% endblock %}
+
+{% block nav-global %}
+  <div style="margin:10px; color:blue;">
+    Bienvenue dans l’administration IFNTI !
+  </div>
+{% endblock %}

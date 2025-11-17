@@ -1,0 +1,34 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{array}
+\usepackage{geometry}
+\usepackage{longtable}
+\usepackage[french]{babel}
+\geometry{margin=2cm}
+
+\begin{document}
+
+\begin{center}
+    {\Large \textbf{Synthèse des Moyennes des Élèves}}\\[0.5cm]
+\end{center}
+
+\BLOCK{ for eleve in eleves }
+\section*{\VAR{ eleve.nom } \VAR{ eleve.prenom }  (\VAR{ eleve.matricule }) }
+
+\begin{longtable}{| m{8cm} | m{3cm} |}
+\hline
+\textbf{Matière} & \textbf{Moyenne} \\
+\hline
+\BLOCK{ for mat, moy in eleve.moyennes.items() }
+\VAR{ mat } & \VAR{ moy|round(2) } \\
+\hline
+\BLOCK{ endfor }
+\end{longtable}
+
+\vspace{1cm}
+
+\BLOCK{ endfor }
+
+\end{document}

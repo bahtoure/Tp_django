@@ -1,43 +1,31 @@
-<!doctype html>
-<html lang="fr">
-<head>
-  <meta charset="utf-8">
-  <title>Matières</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-</head>
-<body>
-  <h1>Liste des matières</h1>
-  <table border="1">
-    <thead>
-      <tr>
-        <th>ID</th>
-        <th>Nom</th>
-        <th>Enseignant</th>
-        <th>Niveaux</th>
-        <th>Détails</th>
-      </tr>
-    </thead>
-    <tbody>
-      {% for m in matieres %}
-      <tr>
-        <td>{{ m.id }}</td>
-        <td>{{ m.nom }}</td>
-        <td>{{ m.enseignant }}</td>
-        <td>
-          {% for n in m.niveau.all %}
-            {{ n.nom }}{% if not forloop.last %}, {% endif %}
-          {% empty %}
-            —
-          {% endfor %}
-        </td>
-        <td><a href="{% url 'notes:matiere' m.id %}">Voir</a></td>
-      </tr>
-      {% empty %}
-      <tr><td colspan="5">Aucune matière.</td></tr>
-      {% endfor %}
-    </tbody>
-  </table>
+<h1>Liste des matières</h1>
 
-  <p><a href="{% url 'notes:eleves' %}"> Retour à la liste des élèves</a></p>
-</body>
-</html>
+<!-- Bouton Ajouter -->
+<p><a href="{% url 'notes:add_matiere' %}">Ajouter une matière</a></p>
+
+<table border="1">
+  <tr>
+    <th>ID</th>
+    <th>Nom</th>
+    <th>Enseignant</th>
+    <th>Niveaux</th>
+    <th>Actions</th>
+  </tr>
+  {% for matiere in matieres %}
+  <tr>
+    <td>{{ matiere.id }}</td>
+    <td>{{ matiere.nom }}</td>
+    <td>{{ matiere.enseignant.nom }} {{ matiere.enseignant.prenom }}</td>
+    <td>
+      {% for niveau in matiere.niveau.all %}
+        {{ niveau.nom }}{% if not forloop.last %}, {% endif %}
+      {% endfor %}
+    </td>
+    <td>
+      <a href="{% url 'notes:update_matiere' matiere.id %}">Modifier</a>
+    </td>
+  </tr>
+  {% empty %}
+  <tr><td colspan="5">Aucune matière trouvée.</td></tr>
+  {% endfor %}
+</table>

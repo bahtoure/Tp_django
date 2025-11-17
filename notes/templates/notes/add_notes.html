@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ajout de notes</title>
+</head>
+<body>
+    <h2>Ajouter des notes pour {{ matiere }}</h2>
+
+    <form method="POST">
+        {% csrf_token %}
+        <table>
+            {% for eleve in eleves %}
+                <tr>
+                    <td>{{ eleve }}</td>
+                    <td><input type="number" name="note_{{ eleve.id }}" min="0" max="20"></td>
+                </tr>
+            {% endfor %}
+        </table>
+        <button type="submit">Enregistrer toutes les notes</button>
+    </form>
+
+</body>
+</html>

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage[utf8]{inputenc}
+\begin{document}
+
+REGION CENTRALE - REPUBLIQUE TOGOLAISE \\
+Travail - Liberté - Patrie \\
+IFNTI-Sokodé \\
+
+\section*{NOTES DES ELEVES}
+Matière : \VAR{matiere}
+
+\begin{tabular}{|c|c|c|c|c|}
+\hline
+Matricule & Nom & Prénom & Note & Moyenne \\
+\hline
+\BLOCK{ for n in notes }
+\VAR{n.matricule} & \VAR{n.nom} & \VAR{n.prenom} & \VAR{n.note} & \VAR{n.moyenne} \\
+\hline
+\BLOCK{ endfor }
+\end{tabular}
+
+\end{document}

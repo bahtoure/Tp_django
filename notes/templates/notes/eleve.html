@@ -4,10 +4,11 @@
   <meta charset="utf-8">
   <title>Détails élève</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  
+ 
 </head>
 <body>
-  <h1>Détails de l'élève #{{ eleve.id }}</h1>
+  <h1>Détails de l'élève {{ eleve.id }}</h1>
+
   <table>
     <tbody>
       <tr><th>Nom</th><td>{{ eleve.nom }}</td></tr>
@@ -19,6 +20,20 @@
     </tbody>
   </table>
 
-  <p><a href="{% url 'notes/eleves' %}">Retour à la liste</a></p>
+  <h3>Matières suivies :</h3>
+  {% if eleve.matieres.all %}
+    <ul>
+      {% for m in eleve.matieres.all %}
+        <li>
+          <a href="{% url 'notes:matiere' m.id %}">{{ m.nom }}</a>
+          <span class="actions">Ajouter une note si necessaire <a href="{% url 'notes:add_note' eleve.id m.id %}">Ajouter une note</a></span>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p>Cet élève ne suit aucune matière.</p>
+  {% endif %}
+
+  <p><a href="{% url 'notes:eleves' %}">Retour à la liste des élèves</a></p>
 </body>
 </html>

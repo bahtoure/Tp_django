@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Notes des élèves</title>
+    <style>
+        table, td, th {
+            border: 1px solid black;
+            border-collapse: collapse;
+            padding: 6px;
+        }
+        h2, h3 { text-align: center; }
+    </style>
+</head>
+<body>
+
+<h3>REGION CENTRALE - REPUBLIQUE TOGOLAISE</h3>
+<h4>Travail - Liberté - Patrie</h4>
+<h3>IFNTI-Sokodé</h3>
+<hr>
+
+<h2>NOTES DES ELEVES</h2>
+<h3>Matière : {{ matiere.nom }}</h3>
+
+<table>
+    <thead>
+        <tr>
+            <th>Matricule</th>
+            <th>Nom</th>
+            <th>Prénom</th>
+            <th>Contrôle</th>
+            <th>Examen</th>
+            <th>Moyenne</th>
+        </tr>
+    </thead>
+
+    <tbody>
+    {% for note in notes %}
+        <tr>
+            <td>{{ note.eleve.matricule }}</td>
+            <td>{{ note.eleve.nom }}</td>
+            <td>{{ note.eleve.prenom }}</td>
+            <td>{{ note.controle }}</td>
+            <td>{{ note.examen }}</td>
+            <td>{{ note.moyenne }}</td>
+        </tr>
+    {% endfor %}
+    </tbody>
+</table>
+
+</body>
+</html>

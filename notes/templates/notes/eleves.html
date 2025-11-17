@@ -2,11 +2,14 @@
 <html lang="fr">
 <head>
   <meta charset="utf-8">
-  <title>Élèves</title>
+  <title>Liste des élèves</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
 </head>
 <body>
   <h1>Liste des élèves</h1>
+
+  <p><a href="{% url 'notes:add_eleve' %}">Ajouter un élève</a></p>
+
   <table border="1">
     <thead>
       <tr>
@@ -17,7 +20,8 @@
         <th>Date de naissance</th>
         <th>Matricule</th>
         <th>Niveau</th>
-        <th>Détails</th>
+        <th>Matières</th>
+        <th>Détails / Modifier</th>
       </tr>
     </thead>
     <tbody>
@@ -29,19 +33,20 @@
         <td>{{ e.sexe }}</td>
         <td>{{ e.date_naissance }}</td>
         <td>{{ e.matricule }}</td>
+        <td><a href="{% url 'notes:niveau' e.niveau.id %}">{{ e.niveau }}</a></td>
         <td>
-          <a href="{% url 'notes:niveau' e.niveau.id %}">{{ e.niveau }}</a>
+          {% for m in e.matieres.all %}
+            {{ m.nom }}{% if not forloop.last %}, {% endif %}
+          {% endfor %}
         </td>
         <td>
-          <a href="{% url 'notes:eleve' e.id %}">Voir</a>
+          <a href="{% url 'notes:update_eleve' e.id %}">Modifier</a>
         </td>
       </tr>
       {% empty %}
-      <tr><td colspan="8">Aucun élève.</td></tr>
+      <tr><td colspan="9">Aucun élève trouvé.</td></tr>
       {% endfor %}
     </tbody>
   </table>
-
-  <p><a href="{% url 'notes:matieres' %}">Voir toutes les matières</a></p>
 </body>
 </html>
